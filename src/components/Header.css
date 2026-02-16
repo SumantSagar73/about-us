@@ -1,0 +1,78 @@
+.header {
+    position: absolute;
+    /* Changed to absolute to overlay hero if needed, but fixed/sticky is common too */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.5rem 0;
+    background: #000;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 4rem;
+    /* Increased side padding */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 50px;
+    /* Increased logo size */
+    width: auto;
+}
+
+.nav {
+    display: flex;
+    gap: 3.5rem;
+    /* Increased gap between items */
+}
+
+.nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.15rem;
+    /* Slightly larger text */
+    font-weight: 500;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.nav a:hover,
+.nav a.active {
+    opacity: 1;
+}
+
+.dropdown::after {
+    content: ' ▼';
+    font-size: 0.7em;
+    margin-left: 0.3em;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background-color: #fff;
+}
+
+@media (max-width: 900px) {
+    .nav {
+        display: none;
+        /* Hide nav on mobile for simplicity in this step */
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
